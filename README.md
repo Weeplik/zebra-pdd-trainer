@@ -27,3 +27,9 @@ npm run build
 - `js/quiz.js`, `js/data.js` и `js/storage.js` — проверка ответов, банк и сохранение данных.
 - `scss` компилируется в `css/main.css`. `img` содержит иллюстрации и логотип.
 - `scripts/build.mjs` проверяет начальный банк и копирует в `dist` страницы, ресурсы, Bootstrap 5.3.3 и Inter.
+
+## Публикация
+
+[Открыть тренажёр «Зебра»](https://weeplik.github.io/zebra-pdd-trainer/)
+
+При отправке изменений в ветку `main` GitHub Actions выполняет `npm ci` и `npm run build`, затем публикует содержимое `dist` на GitHub Pages. Статус публикации виден на вкладке Actions.

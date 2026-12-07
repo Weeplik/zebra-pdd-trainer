@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тест — Зебра</title>
+  <meta name="description" content="Прохождение теста по ПДД для пешеходов.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link href="vendor/inter/index.css" rel="stylesheet">
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/main.css" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Основное меню">
+      <div class="container">
+        <a class="logo" href="index.html">
+          <img class="logo__mark" src="img/logo.svg" alt="" width="40" height="40">
+          Зебра
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                aria-controls="mainMenu" aria-expanded="false" aria-label="Открыть меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+            <li class="nav-item"><a class="nav-link active" href="setup.html" aria-current="page">Тест</a></li>
+            <li class="nav-item"><a class="nav-link" href="history.html">Мои результаты</a></li>
+            <li class="nav-item"><a class="nav-link" href="rules.html">Правила</a></li>
+            <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><a class="btn btn-primary w-100" href="setup.html">Начать тест</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-10 col-xl-9">
+            <h1 class="visually-hidden">Прохождение теста</h1>
+            <div class="alert alert-danger d-none" id="testError" role="alert"></div>
+            <div id="quiz" class="d-none">
+              <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-2">
+                <p class="h5 mb-0" id="counter" aria-live="polite">Вопрос 1 из 10</p>
+                <div class="d-flex flex-wrap gap-2">
+                  <span class="tag" id="topicTag"></span>
+                  <span class="tag tag--timer d-none" id="timer" role="timer" aria-label="Осталось времени">10:00</span>
+                </div>
+              </div>
+              <div class="quiz-progress mb-3" role="progressbar" aria-label="Пройдено вопросов" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progress">
+                <div class="quiz-progress__bar" id="progressBar" style="width: 0"></div>
+              </div>
+
+              <article class="question">
+                <div class="row g-3 g-md-4">
+                  <div class="col-md-5">
+                    <img class="question__image" id="questionImage" src="img/questions/zebra.svg" alt="" width="640" height="360">
+                  </div>
+                  <div class="col-md-7">
+                    <h2 class="question__text" id="questionText"></h2>
+                    <ol class="question__answers" id="answers" aria-label="Варианты ответа"></ol>
+                  </div>
+                </div>
+                <div class="explain mt-3 d-none" id="explain" aria-live="polite">
+                  <p class="explain__title" id="explainTitle"></p>
+                  <p class="mb-2" id="explainText"></p>
+                  <span id="explainRule"></span>
+                </div>
+                <div class="d-flex flex-column-reverse flex-sm-row gap-3 justify-content-between mt-4">
+                  <button class="btn btn-outline-primary" type="button" data-bs-toggle="modal" data-bs-target="#exitModal">Выйти из теста</button>
+                  <button class="btn btn-primary btn-lg" type="button" id="actionBtn" disabled>Ответить</button>
+                </div>
+              </article>
+              <p class="caption mt-3 d-none d-md-block">Подсказка: вариант можно выбрать клавишами 1–4, подтвердить — клавишей Enter.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-column flex-md-row gap-3 justify-content-between align-items-md-center">
+      <a class="logo" href="index.html">
+        <img class="logo__mark" src="img/logo.svg" alt="" width="32" height="32">
+        Зебра
+      </a>
+      <p class="mb-0">Тест на знание правил дорожного движения для пешеходов. Вопросы составлены по ПДД РФ.</p>
+      <a href="admin.html">Редактор вопросов</a>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="exitModal" tabindex="-1" aria-labelledby="exitModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="exitModalTitle">Выйти из теста?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body">Результат этой попытки не сохранится.</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Отмена</button>
+          <button type="button" class="btn btn-primary" id="exitConfirm">Выйти</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+  <script src="js/pages/test.js" defer></script>
+</body>
+</html>

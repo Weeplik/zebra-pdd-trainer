@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мои результаты — Зебра</title>
+  <meta name="description" content="История результатов теста по ПДД для пешеходов.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link href="vendor/inter/index.css" rel="stylesheet">
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/main.css" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Основное меню">
+      <div class="container">
+        <a class="logo" href="index.html">
+          <img class="logo__mark" src="img/logo.svg" alt="" width="40" height="40">
+          Зебра
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                aria-controls="mainMenu" aria-expanded="false" aria-label="Открыть меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+            <li class="nav-item"><a class="nav-link" href="setup.html">Тест</a></li>
+            <li class="nav-item"><a class="nav-link active" href="history.html" aria-current="page">Мои результаты</a></li>
+            <li class="nav-item"><a class="nav-link" href="rules.html">Правила</a></li>
+            <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><a class="btn btn-primary w-100" href="setup.html">Начать тест</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <h1>Мои результаты</h1>
+        <p class="lead mb-4">Откройте дату попытки, чтобы снова посмотреть ответы и пояснения.</p>
+        <div class="alert alert-warning d-none" id="storageWarning" role="alert">Не удалось загрузить историю.</div>
+        <div class="empty-state d-none" id="historyEmpty">
+          <h2 class="h4">Вы ещё не проходили тест</h2>
+          <p>После первой попытки здесь появятся ваши результаты.</p>
+          <a class="btn btn-primary" href="setup.html">Начать тест</a>
+        </div>
+        <div id="historyContent" class="d-none">
+          <div class="row g-3 mb-4">
+            <div class="col-4"><div class="stat"><div class="stat__value" id="statCount">0</div><div class="caption">попыток</div></div></div>
+            <div class="col-4"><div class="stat"><div class="stat__value" id="statAvg">0 %</div><div class="caption">средний результат</div></div></div>
+            <div class="col-4"><div class="stat"><div class="stat__value" id="statBest">0 %</div><div class="caption">лучший результат</div></div></div>
+          </div>
+          <div class="d-flex flex-column flex-sm-row gap-3 justify-content-between align-items-sm-end mb-3">
+            <div>
+              <label class="form-label" for="historyFilter">Тема</label>
+              <select class="form-select" id="historyFilter"></select>
+            </div>
+            <button class="btn btn-outline-primary" type="button" data-bs-toggle="modal" data-bs-target="#clearModal">Очистить историю</button>
+          </div>
+          <div class="table-responsive card-z p-0">
+            <table class="table table-z">
+              <thead>
+                <tr><th scope="col">Дата</th><th scope="col">Имя</th><th scope="col">Тема</th><th scope="col">Режим</th><th scope="col">Уровень</th><th scope="col">Результат</th><th scope="col">Статус</th></tr>
+              </thead>
+              <tbody id="historyRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-column flex-md-row gap-3 justify-content-between align-items-md-center">
+      <a class="logo" href="index.html">
+        <img class="logo__mark" src="img/logo.svg" alt="" width="32" height="32">
+        Зебра
+      </a>
+      <p class="mb-0">Тест на знание правил дорожного движения для пешеходов. Вопросы составлены по ПДД РФ.</p>
+      <a href="admin.html">Редактор вопросов</a>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="clearModal" tabindex="-1" aria-labelledby="clearModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="clearModalTitle">Очистить историю?</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body">Все сохранённые результаты будут удалены без возможности восстановления.</div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-primary" data-bs-dismiss="modal">Отмена</button>
+          <button type="button" class="btn btn-danger" id="clearConfirm">Очистить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/pages/history.js" defer></script>
+</body>
+</html>

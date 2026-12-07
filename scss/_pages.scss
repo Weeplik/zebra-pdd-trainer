@@ -1,0 +1,113 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Главная страница
+.hero {
+  padding: 32px 0 40px;
+  background: $color-surface;
+  border-bottom: 1px solid $color-border;
+
+  @include up($bp-lg) {
+    padding: 64px 0;
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    border-radius: $radius-lg;
+  }
+
+  &__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 28px;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__fact-value {
+    display: block;
+    color: $color-primary;
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+}
+
+// Страница вопроса
+.question {
+  @include card(16px);
+
+  @include up($bp-md) {
+    padding: 28px;
+  }
+
+  &__image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    background: $color-bg;
+    border-radius: $radius-md;
+  }
+
+  &__text {
+    font-size: 1.25rem;
+    font-weight: 600;
+
+    @include up($bp-md) {
+      font-size: 1.5rem;
+    }
+  }
+
+  &__answers {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+// Разбор ошибок на странице результата
+.mistake {
+  @include card(20px);
+  margin-bottom: 16px;
+
+  &__answer {
+    padding: 8px 12px;
+    border-radius: $radius-sm;
+
+    &--user {
+      background: $color-danger-light;
+    }
+
+    &--right {
+      background: $color-success-light;
+    }
+  }
+}
+
+.empty-state {
+  @include card(40px);
+  text-align: center;
+}
+
+.editor-tools {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 18px;
+
+  @include up($bp-md) {
+    grid-template-columns: auto minmax(12rem, 1fr) auto;
+  }
+}
+
+.question__image { object-fit: contain; }
+#notice:not(.d-none) { position: sticky; top: 4.5rem; z-index: 3; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Правила для пешеходов — Зебра</title>
+  <meta name="description" content="Краткий справочник правил дорожного движения для пешеходов со ссылками на пункты ПДД.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link href="vendor/inter/index.css" rel="stylesheet">
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/main.css" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Основное меню">
+      <div class="container">
+        <a class="logo" href="index.html">
+          <img class="logo__mark" src="img/logo.svg" alt="" width="40" height="40">
+          Зебра
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                aria-controls="mainMenu" aria-expanded="false" aria-label="Открыть меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+            <li class="nav-item"><a class="nav-link" href="setup.html">Тест</a></li>
+            <li class="nav-item"><a class="nav-link" href="history.html">Мои результаты</a></li>
+            <li class="nav-item"><a class="nav-link active" href="rules.html" aria-current="page">Правила</a></li>
+            <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><a class="btn btn-primary w-100" href="setup.html">Начать тест</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <h1>Правила для пешеходов</h1>
+            <p class="lead mb-4">Короткий справочник по темам теста. Рядом с каждым правилом указан пункт ПДД, знак или разметка.</p>
+            <div class="accordion" id="rulesAccordion">
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#rule-crossing" aria-expanded="true" aria-controls="rule-crossing">Переход проезжей части</button>
+                </h2>
+                <div class="accordion-collapse collapse show" id="rule-crossing" data-bs-parent="#rulesAccordion">
+                  <div class="accordion-body">
+                    <ul class="mb-3">
+                    <li class="mb-2">Переходите дорогу по пешеходным переходам, в том числе подземным и надземным, а если их нет — на перекрёстках по линии тротуаров или обочин. <span class="tag">п. 4.3</span></li>
+                    <li class="mb-2">Если перехода и перекрёстка не видно, переходить можно под прямым углом там, где нет разделительной полосы и ограждений и дорога хорошо просматривается в обе стороны. <span class="tag">п. 4.3</span></li>
+                    <li class="mb-2">На переходе сначала оцените расстояние до машин и их скорость и убедитесь, что переход безопасен. <span class="tag">п. 4.5</span></li>
+                    <li class="mb-2">Не выходите из-за стоящего транспорта и других препятствий, закрывающих обзор. <span class="tag">п. 4.5</span></li>
+                    <li class="mb-2">На проезжей части не задерживайтесь. Не успели перейти — остановитесь на островке безопасности или на линии, разделяющей встречные потоки. <span class="tag">п. 4.6</span></li>
+                    <li class="mb-2">Услышав сирену и увидев синий маячок, не начинайте переход, а с проезжей части сразу уйдите. <span class="tag">п. 4.7</span></li>
+                    </ul>
+                    <a class="btn btn-outline-primary btn-sm" href="setup.html?topic=crossing">Пройти тест по теме</a>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rule-signals" aria-expanded="false" aria-controls="rule-signals">Сигналы светофора и регулировщика</button>
+                </h2>
+                <div class="accordion-collapse collapse" id="rule-signals" data-bs-parent="#rulesAccordion">
+                  <div class="accordion-body">
+                    <ul class="mb-3">
+                    <li class="mb-2">Красный и жёлтый сигналы запрещают движение, зелёный разрешает. Мигающий зелёный предупреждает, что время заканчивается. <span class="tag">п. 6.2</span></li>
+                    <li class="mb-2">На переходе ориентируйтесь на светофор с силуэтом пешехода. Если пешеходного светофора нет, смотрите на транспортный. <span class="tag">п. 6.5, 4.4</span></li>
+                    <li class="mb-2">Если регулировщик поднял руку, начинать переход нельзя. Руки в стороны или опущены — переходить можно со стороны его левого и правого бока. <span class="tag">п. 6.10</span></li>
+                    <li class="mb-2">Если сигнал сменился, когда вы на дороге, освободите проезжую часть или остановитесь на линии, разделяющей встречные потоки. <span class="tag">п. 6.14</span></li>
+                    <li class="mb-2">Требования регулировщика важнее сигналов светофора. <span class="tag">п. 6.15</span></li>
+                    </ul>
+                    <a class="btn btn-outline-primary btn-sm" href="setup.html?topic=signals">Пройти тест по теме</a>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rule-signs" aria-expanded="false" aria-controls="rule-signs">Знаки и разметка для пешеходов</button>
+                </h2>
+                <div class="accordion-collapse collapse" id="rule-signs" data-bs-parent="#rulesAccordion">
+                  <div class="accordion-body">
+                    <ul class="mb-3">
+                    <li class="mb-2">Синий квадратный знак с пешеходом на «зебре» обозначает пешеходный переход. <span class="tag">знаки 5.19.1, 5.19.2</span></li>
+                    <li class="mb-2">Круглый знак с красной каймой и перечёркнутым пешеходом запрещает движение пешеходов по этой стороне дороги. <span class="tag">знак 3.10</span></li>
+                    <li class="mb-2">Круглый синий знак с белым пешеходом обозначает пешеходную дорожку. <span class="tag">знак 4.5.1</span></li>
+                    <li class="mb-2">Знаки с лестницей показывают подземный и надземный пешеходные переходы. <span class="tag">знаки 6.6, 6.7</span></li>
+                    <li class="mb-2">Широкие белые полосы поперёк дороги — разметка пешеходного перехода «зебра». <span class="tag">разметка 1.14.1</span></li>
+                    </ul>
+                    <a class="btn btn-outline-primary btn-sm" href="setup.html?topic=signs">Пройти тест по теме</a>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rule-sidewalk" aria-expanded="false" aria-controls="rule-sidewalk">Тротуары и обочины</button>
+                </h2>
+                <div class="accordion-collapse collapse" id="rule-sidewalk" data-bs-parent="#rulesAccordion">
+                  <div class="accordion-body">
+                    <ul class="mb-3">
+                    <li class="mb-2">Идите по тротуару, пешеходной или велопешеходной дорожке, а если их нет — по обочине. <span class="tag">п. 4.1</span></li>
+                    <li class="mb-2">По краю проезжей части идите в один ряд навстречу движению транспорта. <span class="tag">п. 4.1</span></li>
+                    <li class="mb-2">Если вы ведёте велосипед, мопед или мотоцикл, идите по ходу движения транспорта. <span class="tag">п. 4.1</span></li>
+                    <li class="mb-2">Группы детей ведут по тротуару или пешеходной дорожке. Если их нет, допустима обочина. Идти можно днём, в сопровождении взрослых. <span class="tag">п. 4.2</span></li>
+                    <li class="mb-2">Человек на роликах или самокате, с коляской или санками считается пешеходом. <span class="tag">п. 1.2</span></li>
+                    </ul>
+                    <a class="btn btn-outline-primary btn-sm" href="setup.html?topic=sidewalk">Пройти тест по теме</a>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rule-living" aria-expanded="false" aria-controls="rule-living">Жилые зоны и дворы</button>
+                </h2>
+                <div class="accordion-collapse collapse" id="rule-living" data-bs-parent="#rulesAccordion">
+                  <div class="accordion-body">
+                    <ul class="mb-3">
+                    <li class="mb-2">В жилой зоне и во дворе можно идти и по тротуару, и по проезжей части. <span class="tag">п. 17.1, 17.4</span></li>
+                    <li class="mb-2">У пешеходов преимущество, но создавать необоснованные помехи транспорту нельзя. <span class="tag">п. 17.1</span></li>
+                    <li class="mb-2">Транспорт в жилой зоне движется не быстрее 20 км/ч. <span class="tag">п. 10.2</span></li>
+                    <li class="mb-2">Будьте внимательны к машинам, которые едут задним ходом и выезжают из-за припаркованных автомобилей. <span class="tag">п. 4.5</span></li>
+                    </ul>
+                    <a class="btn btn-outline-primary btn-sm" href="setup.html?topic=living">Пройти тест по теме</a>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rule-transport" aria-expanded="false" aria-controls="rule-transport">Остановки и посадка в транспорт</button>
+                </h2>
+                <div class="accordion-collapse collapse" id="rule-transport" data-bs-parent="#rulesAccordion">
+                  <div class="accordion-body">
+                    <ul class="mb-3">
+                    <li class="mb-2">Ждите автобус, троллейбус, трамвай и такси на посадочной площадке, а если её нет — на тротуаре или обочине. <span class="tag">п. 4.8</span></li>
+                    <li class="mb-2">Выходить на проезжую часть для посадки можно только после полной остановки транспорта. <span class="tag">п. 4.8</span></li>
+                    <li class="mb-2">После высадки сразу освободите проезжую часть. <span class="tag">п. 4.8</span></li>
+                    <li class="mb-2">Не обходите стоящий автобус ни спереди, ни сзади: дойдите до пешеходного перехода. <span class="tag">п. 4.5, 4.8</span></li>
+                    <li class="mb-2">Из автомобиля выходите со стороны тротуара или обочины после полной остановки. <span class="tag">п. 5.1</span></li>
+                    </ul>
+                    <a class="btn btn-outline-primary btn-sm" href="setup.html?topic=transport">Пройти тест по теме</a>
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rule-night" aria-expanded="false" aria-controls="rule-night">Тёмное время суток</button>
+                </h2>
+                <div class="accordion-collapse collapse" id="rule-night" data-bs-parent="#rulesAccordion">
+                  <div class="accordion-body">
+                    <ul class="mb-3">
+                    <li class="mb-2">В темноте и при плохой видимости носите световозвращающие элементы: водитель заметит вас издалека. <span class="tag">п. 4.1</span></li>
+                    <li class="mb-2">В темноте и при недостаточной видимости вне населённых пунктов световозвращающие элементы обязательны при переходе дороги и движении по обочине или краю проезжей части. <span class="tag">п. 4.1</span></li>
+                    <li class="mb-2">Выбирайте светлую и яркую одежду, размещайте световозвращатели так, чтобы их было видно с разных сторон. <span class="tag">п. 4.1</span></li>
+                    <li class="mb-2">Не рассчитывайте, что водитель вас видит: в дождь и темноту машине нужно больше времени, чтобы остановиться. <span class="tag">п. 4.5</span></li>
+                    </ul>
+                    <a class="btn btn-outline-primary btn-sm" href="setup.html?topic=night">Пройти тест по теме</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-column flex-md-row gap-3 justify-content-between align-items-md-center">
+      <a class="logo" href="index.html">
+        <img class="logo__mark" src="img/logo.svg" alt="" width="32" height="32">
+        Зебра
+      </a>
+      <p class="mb-0">Тест на знание правил дорожного движения для пешеходов. Вопросы составлены по ПДД РФ.</p>
+      <a href="admin.html">Редактор вопросов</a>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="js/common.js" defer></script>
+</body>
+</html>

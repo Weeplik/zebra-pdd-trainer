@@ -1,0 +1,78 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Шапка сайта
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  background: $color-surface;
+  border-bottom: 1px solid $color-border;
+
+  .navbar {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .nav-link {
+    padding: 10px 14px;
+    color: $color-text;
+    font-weight: 500;
+    border-radius: $radius-sm;
+
+    &:hover {
+      color: $color-primary;
+      background: $color-primary-light;
+    }
+
+    &.active {
+      color: $color-primary;
+      font-weight: 600;
+    }
+  }
+
+  .navbar-toggler {
+    min-width: $tap-size;
+    min-height: $tap-size;
+    border-color: $color-border;
+  }
+}
+
+// Логотип
+.logo {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  color: $color-text;
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+
+  &:hover {
+    color: $color-primary;
+  }
+
+  &__mark {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+// Подвал
+.site-footer {
+  flex-shrink: 0;
+  padding: 28px 0;
+  color: #c9d3e3;
+  font-size: $font-size-caption;
+  background: $color-dark;
+
+  a {
+    color: $color-surface;
+  }
+
+  .logo {
+    color: $color-surface;
+    font-size: 1.125rem;
+  }
+}

@@ -1,0 +1,36 @@
+@use "variables" as *;
+
+// Медиазапрос «от ширины и больше» (mobile first)
+@mixin up($width) {
+  @media (min-width: $width) {
+    @content;
+  }
+}
+
+// Заметная рамка фокуса для управления с клавиатуры
+@mixin focus-ring {
+  outline: 3px solid $color-accent;
+  outline-offset: 2px;
+}
+
+// Карточка: белая поверхность со скруглением и тенью
+@mixin card($padding) {
+  padding: $padding;
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+}
+
+// Состояние варианта ответа (верно / неверно / выбран)
+@mixin answer-state($color, $background) {
+  color: $color-text;
+  background: $background;
+  border-color: $color;
+
+  .answer__key {
+    color: $color-surface;
+    background: $color;
+    border-color: $color;
+  }
+}

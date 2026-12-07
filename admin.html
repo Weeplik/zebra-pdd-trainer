@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Редактор вопросов — Зебра</title>
+  <meta name="description" content="Выберите тему, режим и уровень сложности теста по ПДД для пешеходов.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link href="vendor/inter/index.css" rel="stylesheet">
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/main.css" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Основное меню">
+      <div class="container">
+        <a class="logo" href="index.html">
+          <img class="logo__mark" src="img/logo.svg" alt="" width="40" height="40">
+          Зебра
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                aria-controls="mainMenu" aria-expanded="false" aria-label="Открыть меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+            <li class="nav-item"><a class="nav-link" href="setup.html">Тест</a></li>
+            <li class="nav-item"><a class="nav-link" href="history.html">Мои результаты</a></li>
+            <li class="nav-item"><a class="nav-link" href="rules.html">Правила</a></li>
+            <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><a class="btn btn-primary w-100" href="setup.html">Начать тест</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="section"><div class="container"><div class="row justify-content-center"><div class="col-xl-9">
+    <h1>Редактор вопросов</h1>
+    <div id="notice" class="alert d-none" role="status"></div>
+    <p class="lead">Изменения применяются к новым тестам в этом браузере.</p>
+    <section id="editor" class="d-none">
+      <div class="editor-tools"><label for="pick" class="form-label mb-0">Банк вопросов</label>
+      <select id="pick" class="form-select"></select>
+      <button type="button" id="add" class="btn btn-outline-primary">Новый вопрос</button></div>
+      <form class="card-z" id="questionForm">
+        <div class="row g-3 mb-3">
+          <div class="col-sm-6"><label for="topic" class="form-label">Тема</label><select class="form-select" id="topic"></select></div>
+          <div class="col-sm-6"><label for="level" class="form-label">Уровень</label><select class="form-select" id="level"><option value="child">Детский</option><option value="adult">Взрослый</option></select></div>
+        </div>
+        <label class="form-label" for="text">Вопрос</label><textarea id="text" class="form-control mb-3" maxlength="450" required></textarea>
+        <div id="options" class="mb-3"><h2 class="h5">Варианты ответа</h2><p class="caption">Заполните от двух до четырёх вариантов и отметьте правильный.</p></div>
+        <label class="form-label" for="image">Иллюстрация</label><select id="image" class="form-select mb-3"></select>
+        <label class="form-label" for="alt">Описание иллюстрации</label><input class="form-control mb-3" id="alt" maxlength="260" required>
+        <label class="form-label" for="explanation">Пояснение</label><textarea class="form-control mb-3" id="explanation" maxlength="1300" required></textarea>
+        <label class="form-label" for="rule">Пункт ПДД</label><input class="form-control mb-4" id="rule" maxlength="120" placeholder="п. 4.3 ПДД" required>
+        <div class="d-flex flex-wrap gap-3"><button class="btn btn-primary">Сохранить вопрос</button><button class="btn btn-outline-danger" id="remove" type="button">Удалить вопрос</button></div>
+      </form>
+      </section>
+    </div></div></div></main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-column flex-md-row gap-3 justify-content-between align-items-md-center">
+      <a class="logo" href="index.html">
+        <img class="logo__mark" src="img/logo.svg" alt="" width="32" height="32">
+        Зебра
+      </a>
+      <p class="mb-0">Тест на знание правил дорожного движения для пешеходов. Вопросы составлены по ПДД РФ.</p>
+      <a href="admin.html">Редактор вопросов</a>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/pages/admin.js" defer></script>
+</body>
+</html>

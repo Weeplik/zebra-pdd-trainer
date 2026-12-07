@@ -1,0 +1,117 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Тема Bootstrap: переопределяем CSS-переменные фреймворка
+:root {
+  --bs-primary: #{$color-primary};
+  --bs-primary-rgb: 29, 95, 208;
+  --bs-success: #{$color-success};
+  --bs-success-rgb: 23, 130, 74;
+  --bs-danger: #{$color-danger};
+  --bs-danger-rgb: 212, 53, 53;
+  --bs-warning: #{$color-accent};
+  --bs-warning-rgb: 255, 198, 41;
+  --bs-body-font-family: #{$font-family};
+  --bs-body-font-size: #{$font-size-base};
+  --bs-body-line-height: 1.5;
+  --bs-body-color: #{$color-text};
+  --bs-body-bg: #{$color-bg};
+  --bs-heading-color: #{$color-text};
+  --bs-secondary-color: #{$color-muted};
+  --bs-border-color: #{$color-border};
+  --bs-border-radius: #{$radius-sm};
+  --bs-link-color: #{$color-primary};
+  --bs-link-color-rgb: 29, 95, 208;
+  --bs-link-hover-color: #{$color-primary-dark};
+  --bs-link-hover-color-rgb: 21, 74, 166;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  font-family: $font-family;
+  color: $color-text;
+  background: $color-bg;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 {
+  margin-bottom: 0.5em;
+  color: $color-text;
+  font-family: $font-family;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+h1, .h1 {
+  font-size: 2rem;
+  font-weight: 700;
+
+  @include up($bp-lg) {
+    font-size: 2.5rem;
+  }
+}
+
+h2, .h2 {
+  font-size: 1.625rem;
+  font-weight: 700;
+
+  @include up($bp-lg) {
+    font-size: 2rem;
+  }
+}
+
+h3, .h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+h4, .h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+h5, .h5 {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+h6, .h6 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.lead {
+  color: $color-muted;
+  font-size: $font-size-lead;
+  font-weight: 400;
+}
+
+.caption {
+  color: $color-muted;
+  font-size: $font-size-caption;
+}
+
+.overline {
+  color: $color-primary;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  @include focus-ring;
+}
+
+.section {
+  padding: 40px 0;
+
+  @include up($bp-lg) {
+    padding: 64px 0;
+  }
+}

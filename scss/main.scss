@@ -1,0 +1,5 @@
+// Точка входа: собирается командой  npx sass scss/main.scss css/main.css
+@use "base";
+@use "layout";
+@use "components";
+@use "pages";

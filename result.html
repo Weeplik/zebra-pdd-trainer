@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Результат теста — Зебра</title>
+  <meta name="description" content="Результат теста и разбор ошибок.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link href="vendor/inter/index.css" rel="stylesheet">
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="css/main.css" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg" aria-label="Основное меню">
+      <div class="container">
+        <a class="logo" href="index.html">
+          <img class="logo__mark" src="img/logo.svg" alt="" width="40" height="40">
+          Зебра
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+                aria-controls="mainMenu" aria-expanded="false" aria-label="Открыть меню">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainMenu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+            <li class="nav-item"><a class="nav-link active" href="setup.html" aria-current="page">Тест</a></li>
+            <li class="nav-item"><a class="nav-link" href="history.html">Мои результаты</a></li>
+            <li class="nav-item"><a class="nav-link" href="rules.html">Правила</a></li>
+            <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><a class="btn btn-primary w-100" href="setup.html">Начать тест</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-9">
+            <div class="empty-state d-none" id="noResult">
+              <h1 class="h3">Результата пока нет</h1>
+              <p>Пройдите тест, и здесь появится разбор ваших ответов.</p>
+              <a class="btn btn-primary" href="setup.html">Начать тест</a>
+            </div>
+            <div id="result" class="d-none">
+              <div class="card-z text-center mb-4">
+                <h1 class="h2" id="resultTitle">Результат теста</h1>
+                <div class="score my-3" id="score">
+                  <span class="score__value" id="scoreValue">0 из 0</span>
+                  <span class="caption" id="scorePercent">0 %</span>
+                </div>
+                <p class="mb-2"><span class="tag" id="statusTag"></span></p>
+                <p class="caption mb-4" id="resultMeta"></p>
+                <div class="d-grid d-sm-flex gap-3 justify-content-center">
+                  <button class="btn btn-primary" type="button" id="retryMistakes">Пройти по ошибкам</button>
+                  <a class="btn btn-outline-primary" href="setup.html">Новый тест</a>
+                  <a class="btn btn-outline-primary" href="index.html">На главную</a>
+                </div>
+              </div>
+              <h2 class="h3 mb-3" id="mistakesTitle">Разбор ошибок</h2>
+              <div id="mistakes"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container d-flex flex-column flex-md-row gap-3 justify-content-between align-items-md-center">
+      <a class="logo" href="index.html">
+        <img class="logo__mark" src="img/logo.svg" alt="" width="32" height="32">
+        Зебра
+      </a>
+      <p class="mb-0">Тест на знание правил дорожного движения для пешеходов. Вопросы составлены по ПДД РФ.</p>
+      <a href="admin.html">Редактор вопросов</a>
+    </div>
+  </footer>
+
+  <script src="vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="js/storage.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/quiz.js" defer></script>
+  <script src="js/pages/result.js" defer></script>
+</body>
+</html>

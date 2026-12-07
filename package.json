@@ -1,0 +1,19 @@
+{
+  "name": "zebra-test",
+  "version": "2.0.0",
+  "description": "Тест на знание правил дорожного движения для пешеходов",
+  "private": true,
+  "scripts": {
+    "build:css": "sass scss/main.scss css/main.css --no-source-map",
+    "build": "npm run build:css && node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "5.2.8",
+    "bootstrap": "5.3.3",
+    "sass": "1.89.2"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  }
+}

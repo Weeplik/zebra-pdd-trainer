@@ -1,0 +1,317 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// Кнопки: настраиваем компонент Bootstrap через его CSS-переменные
+.btn {
+  --bs-btn-padding-x: 1.25rem;
+  --bs-btn-padding-y: 0.625rem;
+  --bs-btn-font-weight: 600;
+  --bs-btn-border-radius: #{$radius-sm};
+  min-height: $tap-size;
+}
+
+.btn-lg {
+  --bs-btn-padding-x: 1.75rem;
+  --bs-btn-padding-y: 0.75rem;
+  --bs-btn-font-size: 1.125rem;
+  --bs-btn-border-radius: #{$radius-md};
+}
+
+.btn-primary {
+  --bs-btn-color: #{$color-surface};
+  --bs-btn-bg: #{$color-primary};
+  --bs-btn-border-color: #{$color-primary};
+  --bs-btn-hover-color: #{$color-surface};
+  --bs-btn-hover-bg: #{$color-primary-dark};
+  --bs-btn-hover-border-color: #{$color-primary-dark};
+  --bs-btn-active-bg: #{$color-primary-dark};
+  --bs-btn-active-border-color: #{$color-primary-dark};
+  --bs-btn-disabled-bg: #9db4dc;
+  --bs-btn-disabled-border-color: #9db4dc;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: #{$color-primary};
+  --bs-btn-border-color: #{$color-primary};
+  --bs-btn-hover-color: #{$color-surface};
+  --bs-btn-hover-bg: #{$color-primary};
+  --bs-btn-hover-border-color: #{$color-primary};
+  --bs-btn-active-bg: #{$color-primary-dark};
+  --bs-btn-active-border-color: #{$color-primary-dark};
+}
+
+// Карточка
+.card-z {
+  @include card(20px);
+
+  @include up($bp-md) {
+    padding: 28px;
+  }
+
+  &--link {
+    display: block;
+    color: $color-text;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+      color: $color-text;
+      box-shadow: $shadow-hover;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+// Номер шага и значок темы
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 14px;
+  color: $color-surface;
+  font-size: 1.25rem;
+  font-weight: 700;
+  background: $color-primary;
+  border-radius: 50%;
+}
+
+.topic-icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 12px;
+}
+
+// Метка (тема, пункт ПДД, статус)
+.tag {
+  display: inline-block;
+  padding: 4px 10px;
+  color: $color-primary-dark;
+  font-size: $font-size-caption;
+  font-weight: 600;
+  background: $color-primary-light;
+  border-radius: 999px;
+
+  &--success {
+    color: #0f6b3b;
+    background: $color-success-light;
+  }
+
+  &--danger {
+    color: #a82424;
+    background: $color-danger-light;
+  }
+
+  &--timer {
+    color: $color-text;
+    font-variant-numeric: tabular-nums;
+    background: $color-accent;
+  }
+}
+
+// Индикатор прогресса теста
+.quiz-progress {
+  height: 10px;
+  overflow: hidden;
+  background: $color-border;
+  border-radius: 999px;
+
+  &__bar {
+    height: 100%;
+    background: $color-primary;
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+}
+
+// Вариант ответа
+.answer {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 16px;
+  color: $color-text;
+  font-size: $font-size-base;
+  text-align: left;
+  background: $color-surface;
+  border: 2px solid $color-border;
+  border-radius: $radius-md;
+  transition: border-color 0.15s ease, background 0.15s ease;
+
+  &__key {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    color: $color-muted;
+    font-weight: 600;
+    background: $color-bg;
+    border: 1px solid $color-border;
+    border-radius: 50%;
+  }
+
+  &:hover:not(:disabled) {
+    border-color: $color-primary;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &.is-selected {
+    @include answer-state($color-primary, $color-primary-light);
+  }
+
+  &.is-correct {
+    @include answer-state($color-success, $color-success-light);
+  }
+
+  &.is-wrong {
+    @include answer-state($color-danger, $color-danger-light);
+  }
+}
+
+// Блок пояснения к ответу
+.explain {
+  padding: 16px 20px;
+  background: $color-success-light;
+  border-left: 6px solid $color-success;
+  border-radius: $radius-sm;
+
+  &--wrong {
+    background: $color-danger-light;
+    border-left-color: $color-danger;
+  }
+
+  &__title {
+    margin-bottom: 4px;
+    font-size: $font-size-lead;
+    font-weight: 600;
+  }
+}
+
+// Карточка выбора (режим и уровень теста)
+.choice {
+  position: relative;
+  height: 100%;
+
+  &__input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  &__label {
+    display: block;
+    height: 100%;
+    min-height: $tap-size;
+    padding: 14px 16px;
+    background: $color-surface;
+    border: 2px solid $color-border;
+    border-radius: $radius-md;
+    cursor: pointer;
+  }
+
+  &__title {
+    display: block;
+    font-weight: 600;
+  }
+
+  &__input:checked + &__label {
+    background: $color-primary-light;
+    border-color: $color-primary;
+  }
+
+  &__input:focus-visible + &__label {
+    @include focus-ring;
+  }
+}
+
+// Круг с результатом
+.score {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto;
+  background: $color-surface;
+  border: 12px solid $color-success;
+  border-radius: 50%;
+
+  &--fail {
+    border-color: $color-danger;
+  }
+
+  &__value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+}
+
+// Показатель в сводке
+.stat {
+  @include card(16px);
+  text-align: center;
+
+  &__value {
+    color: $color-primary;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+
+    @include up($bp-md) {
+      font-size: 2rem;
+    }
+  }
+}
+
+.form-control, .form-select {
+  min-height: $tap-size;
+  background-color: $color-surface;
+  border-color: $color-border;
+  border-radius: $radius-sm;
+}
+
+.form-label {
+  float: none;
+  font-size: $font-size-base;
+  font-weight: 600;
+}
+
+.table-z {
+  margin-bottom: 0;
+  background: $color-surface;
+
+  th {
+    color: $color-muted;
+    font-size: $font-size-caption;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  td, th {
+    padding: 12px 16px;
+    vertical-align: middle;
+  }
+}
+
+.accordion {
+  --bs-accordion-border-color: #{$color-border};
+  --bs-accordion-btn-focus-box-shadow: none;
+  --bs-accordion-active-color: #{$color-primary-dark};
+  --bs-accordion-active-bg: #{$color-primary-light};
+}
+
+.accordion-button {
+  min-height: 56px;
+  font-size: $font-size-lead;
+  font-weight: 600;
+}

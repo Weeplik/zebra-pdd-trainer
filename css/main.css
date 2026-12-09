@@ -493,6 +493,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   font-weight: 600;
 }
 
+.rule-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .hero {
   padding: 32px 0 40px;
   background: #ffffff;

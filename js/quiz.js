@@ -25,7 +25,9 @@ class Quiz {
   result() {
     const details = this.questions.map((question, index) => {
       const answer = this.answers[index];
-      return { id: question.id, text: question.text, userAnswer: question.options[answer] ?? 'Нет ответа',
+      return { id: question.id, text: question.text, options: [...question.options],
+        userIndex: answer, correctIndex: question.correct,
+        userAnswer: question.options[answer] ?? 'Нет ответа',
         rightAnswer: question.options[question.correct], isCorrect: answer === question.correct,
         explanation: question.explanation, rule: question.rule };
     });

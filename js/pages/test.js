@@ -130,9 +130,21 @@ document.addEventListener('DOMContentLoaded', () => {
       respond();
     }
   });
+  // Любой переход со страницы незавершённого теста (кнопка, меню, логотип, подвал) требует подтверждения
+  let exitTarget = 'index.html';
+  const exitModal = bootstrap.Modal.getOrCreateInstance(byId('exitModal'));
+  document.querySelectorAll('header a[href], footer a[href]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (quiz.finished || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      exitTarget = link.getAttribute('href');
+      exitModal.show();
+    });
+  });
+  byId('exitModal').addEventListener('hidden.bs.modal', () => { exitTarget = 'index.html'; });
   byId('exitConfirm').addEventListener('click', () => {
     sessionStorage.removeItem('zebra.active');
-    location.assign('index.html');
+    location.assign(exitTarget);
   });
 
   render();

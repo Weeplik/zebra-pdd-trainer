@@ -48,6 +48,15 @@ document.addEventListener('DOMContentLoaded', () => {
     rightAnswer.append(createElement('strong', '', 'Правильный ответ: '), item.rightAnswer);
 
     card.append(userAnswer, rightAnswer);
+    if (Array.isArray(item.options)) {
+      // Варианты в том порядке, в каком их видел участник в этой попытке
+      const options = createElement('ol', 'mistake__options small text-secondary mb-2');
+      item.options.forEach((option, position) => {
+        const mark = position === item.correctIndex ? ' — верный' : position === item.userIndex ? ' — ваш ответ' : '';
+        options.append(createElement('li', '', option + mark));
+      });
+      card.append(options);
+    }
     if (item.explanation) card.append(createElement('p', 'mb-2', item.explanation));
     card.append(ruleLink(item.rule));
     list.append(card);

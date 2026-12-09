@@ -53,12 +53,45 @@ const sourceSections = {
   sign4:'cfcce287ebd89cee09dc5b780337286c556b0978',sign5:'abf54a3a53893a59aab95ff7cfb06d2ce2b47435',
   sign6:'8e2220e5b0d5072a22fdce5e3294847b0c673773',line:'8b4d779e30a40c4f48df8edd7c7d2e1a12e91d77'
 };
+// Ссылка на источник: у КонсультантПлюс отдельные адреса есть только у разделов,
+// поэтому подпись называет и пункт, и раздел, который откроется.
+// Составная ссылка («п. 6.2, 4.5 ПДД») делится на переходы по разделам.
+const SIGN_GROUPS = { '1': 'прил. 1, предупреждающие знаки', '3': 'прил. 1, запрещающие знаки',
+  '4': 'прил. 1, предписывающие знаки', '5': 'прил. 1, знаки особых предписаний',
+  '6': 'прил. 1, информационные знаки' };
+function sourceUrl(key) {
+  return 'https://www.consultant.ru/document/cons_doc_LAW_2709/' + (sourceSections[key] ? sourceSections[key] + '/' : '');
+}
+function ruleParts(rule) {
+  const kind = rule.startsWith('знак') ? 'sign' : rule.startsWith('разметка') ? 'line' : 'point';
+  const numbers = rule.match(/\d+(?:\.\d+)*(?:[–-]\d+(?:\.\d+)*)?/g) || [];
+  const groups = new Map();
+  numbers.forEach((number) => {
+    const head = number.split('.')[0];
+    const key = kind === 'sign' ? 'sign' + head : kind === 'line' ? 'line' : head;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(number);
+  });
+  return [...groups].map(([key, list]) => {
+    const many = list.length > 1;
+    const head = list[0].split('.')[0];
+    const label = kind === 'sign' ? `${many ? 'знаки' : 'знак'} ${list.join(', ')}`
+      : kind === 'line' ? `разметка ${list.join(', ')}` : `${many ? 'пп.' : 'п.'} ${list.join(', ')} ПДД`;
+    const place = kind === 'sign' ? (SIGN_GROUPS[head] || 'прил. 1') : kind === 'line' ? 'прил. 2' : `раздел ${head}`;
+    return { label, place, href: sourceUrl(key) };
+  });
+}
 function ruleLink(rule) {
-  const number=rule.match(/\d+/)?.[0];
-  const section=rule.startsWith('знак')?'sign'+number:rule.startsWith('разметка')?'line':number;
-  const link=createElement('a','tag',rule+' ↗');
-  link.href='https://www.consultant.ru/document/cons_doc_LAW_2709/'+(sourceSections[section]?sourceSections[section]+'/':'');
-  link.target='_blank';link.rel='noopener';return link;
+  const box = createElement('span', 'rule-links');
+  ruleParts(rule).forEach(({ label, place, href }) => {
+    const link = createElement('a', 'tag', `${label} (${place}) ↗`);
+    link.href = href;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.title = `Откроется ${place} в КонсультантПлюс, найдите ${label}`;
+    box.append(link);
+  });
+  return box;
 }
 document.addEventListener('DOMContentLoaded',()=>{
   document.querySelectorAll('.accordion .tag').forEach(tag=>tag.replaceWith(ruleLink(tag.textContent)));

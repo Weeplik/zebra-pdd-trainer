@@ -315,3 +315,9 @@
   font-size: $font-size-lead;
   font-weight: 600;
 }
+
+.rule-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
